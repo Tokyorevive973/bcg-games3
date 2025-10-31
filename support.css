@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto+Condensed:wght@300;400;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, #0a0a0a 60%, #000 100%);
+    font-family: 'Roboto Condensed', sans-serif;
+    color: #f2f2f2;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(15, 15, 15, 0.9);
+    border-bottom: 2px solid crimson;
+    box-shadow: 0 0 20px rgba(220, 20, 60, 0.4);
+}
+.header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: #fff;
+    margin: 0;
+}
+.header span {
+    color: crimson;
+}
+.header p {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* FORM & FAQ */
+.support-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 60px;
+}
+.support-form, .faq {
+    background: rgba(20, 20, 20, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.2);
+}
+.support-form h2, .faq h2 {
+    color: crimson;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    margin-top: 5px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #111;
+    color: white;
+    outline: none;
+}
+input:focus, textarea:focus, select:focus {
+    border: 1px solid crimson;
+    box-shadow: 0 0 8px crimson;
+}
+
+.send-btn {
+    margin-top: 20px;
+    background: crimson;
+    border: none;
+    padding: 12px 30px;
+    color: #fff;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+.send-btn:hover {
+    background: #ff3355;
+    box-shadow: 0 0 15px crimson;
+}
+
+/* FAQ */
+.faq ul {
+    list-style: none;
+    padding: 0;
+}
+.faq li {
+    background: #101010;
+    margin: 10px 0;
+    padding: 15px;
+    border-left: 4px solid crimson;
+    transition: 0.3s;
+}
+.faq li:hover {
+    background: #181818;
+    transform: translateX(5px);
+}
+
+/* STATUS CHECK */
+.status {
+    text-align: center;
+    padding: 50px 20px;
+}
+.status input {
+    width: 250px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #111;
+    color: white;
+}
+.status button {
+    background: crimson;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 5px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.status button:hover {
+    background: #ff3355;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #0a0a0a;
+    border-top: 1px solid #222;
+    color: #777;
+}
+
+/* HORROR EFFECTS */
+.fog {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('fog.png') repeat;
+    opacity: 0.05;
+    animation: fogmove 60s linear infinite;
+    pointer-events: none;
+}
+@keyframes fogmove {
+    0% { background-position: 0 0; }
+    100% { background-position: 1000px 0; }
+}
+
+.red-glow {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,0,0,0.05) 0%, transparent 70%);
+    pointer-events: none;
+}

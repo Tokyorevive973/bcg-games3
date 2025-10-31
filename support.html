@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Core Games - Support</title>
+    <link rel="stylesheet" href="support.css">
+</head>
+<body>
+    
+<header class="header">
+    <h1>🩸 Black <span>Core Support</span></h1>
+    <p>"A sötétségben is meghallgatunk..."</p>
+</header>
+
+<section class="support-container">
+    <div class="support-form">
+        <h2>💀 Probléma bejelentése</h2>
+        <p>Ha hibát találtál vagy segítségre van szükséged, írd le nekünk részletesen!</p>
+
+        <form>
+            <label for="name">Név</label>
+            <input type="text" id="name" placeholder="Add meg a neved..." required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="Add meg az e-mailed..." required>
+
+            <label for="subject">Téma</label>
+            <select id="subject" required>
+                <option>Játékhiba</option>
+                <option>Fiók probléma</option>
+                <option>Technikai hiba</option>
+                <option>Egyéb kérdés</option>
+            </select>
+
+            <label for="message">Üzenet</label>
+            <textarea id="message" rows="5" placeholder="Írd le részletesen a problémát..." required></textarea>
+
+            <button type="submit" class="send-btn">📨 Üzenet küldése</button>
+        </form>
+    </div>
+
+    <div class="faq">
+        <h2>🕯️ Gyakori kérdések</h2>
+        <ul>
+            <li><strong>Nem indul el a játék?</strong><br>Indítsd újra a gépet és futtasd rendszergazdaként. Ha továbbra is fennáll, írj nekünk.</li>
+            <li><strong>Eltűnt a mentésem!</strong><br>A mentések automatikusan a "Documents/BlackCoreGames" mappában tárolódnak.</li>
+            <li><strong>Nem kaptam aktiváló e-mailt.</strong><br>Ellenőrizd a spam mappát. Ha ott sincs, írj a support@blackcoregames.hu címre.</li>
+            <li><strong>AI Chat nem válaszol.</strong><br>A kiszolgáló leterhelt – próbáld meg pár perc múlva újra.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="status">
+    <h2>📡 Ticket státusz ellenőrzés</h2>
+    <input type="text" placeholder="Add meg a ticket azonosítót...">
+    <button>Ellenőrzés</button>
+</section>
+
+<footer>
+    <p>© 2025 Black Core Games - Support Department</p>
+</footer>
+
+<div class="fog"></div>
+<div class="red-glow"></div>
+
+</body>
+</html>

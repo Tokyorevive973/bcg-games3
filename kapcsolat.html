@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Core Games – Kapcsolat</title>
+  <link rel="stylesheet" href="kapcsolat.css">
+</head>
+<body>
+
+  <div class="fog"></div>
+
+  <header class="header">
+    <div class="logo">
+      <h1>Black<span>CoreGames</span></h1>
+    </div>
+    <nav>
+      <a href="index.html">Főoldal</a>
+      <a href="tovabb.html">Játékok</a>
+      <a href="#">Kapcsolat</a>
+    </nav>
+  </header>
+
+  <div class="wrapper">
+    <div class="grid">
+
+      <!-- 🔹 Kapcsolati űrlap -->
+      <div class="card">
+        <h2>Kapcsolatfelvétel</h2>
+        <p>Írj nekünk, ha bármiben segíthetünk — vagy ha a sötétség már kopogtat az ajtódon...</p>
+
+        <form action="mailto:blackcoresupport@gmail.com" method="post" enctype="text/plain">
+          <label for="name">Név</label>
+          <input type="text" id="name" name="name" placeholder="Add meg a neved..." required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Add meg az emailed..." required>
+
+          <label for="password">Jelszó</label>
+          <input type="password" id="password" name="password" placeholder="Add meg a jelszavad..." required>
+
+          <label for="message">Üzenet</label>
+          <textarea id="message" name="message" rows="5" placeholder="Írd ide az üzeneted..." required></textarea>
+
+          <button type="submit">Üzenet küldése</button>
+        </form>
+      </div>
+
+      <!-- 🔹 AI Chat -->
+      <div class="panel">
+        <h3>🩸 Black Core AI Chat</h3>
+        <div class="chatbox" id="chatbox">
+          <div class="msg bot">👁️ Üdvözöllek a Black Core Chatben.  
+          Én vagyok <b>Nyx</b> – a sötét rendszer AI-je.  
+          Miben segíthetek, halandó?</div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="userInput" placeholder="Írj valamit...">
+          <button id="sendBtn">Küldés</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 Black Core Games – Minden jog fenntartva.</p>
+  </footer>
+
+  <script>
+    const input = document.getElementById("userInput");
+    const btn = document.getElementById("sendBtn");
+    const box = document.getElementById("chatbox");
+
+    const replies = {
+      "hello": "Üdvözöllek újra... A sötétség emlékszik rád.",
+      "segíts": "Természetesen... miben kéred a segítségemet?",
+      "játék": "Jelenleg a 'Démonok között' és a 'Gyermekek a síron túlról' készül. Kíváncsi vagy rájuk?",
+      "démonok között": "Egy valós események alapján készült történet... Edward és Lorraine Warren nyomán.",
+      "gyermekek": "A 'Gyermekek a síron túlról' egy kitalált rémtörténet — de ki tudja, mi valós?",
+      "email": "Kapcsolat: blackcoresupport@gmail.com",
+      "telefon": "A Black Core vonal: +36 30 666 1313 ☎️",
+      "köszönöm": "A hála ritka ebben a világban... de elfogadom.",
+      "viszlát": "A sötétség mindig visszatér. Viszlát, halandó."
+    };
+
+    btn.addEventListener("click", sendMessage);
+    input.addEventListener("keypress", e => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage("user", text);
+      input.value = "";
+
+      setTimeout(() => {
+        const reply = getAIResponse(text.toLowerCase());
+        typeMessage("bot", reply);
+      }, 700);
+    }
+
+    function getAIResponse(userText) {
+      for (const key in replies) {
+        if (userText.includes(key)) {
+          return replies[key];
+        }
+      }
+      const random = [
+        "Nem értem pontosan... mondd újra, ember.",
+        "A kód suttog... de nem hallom tisztán.",
+        "Érdekes... folytasd.",
+        "A sötétség válaszol... de csak annak, aki kérdezni mer.",
+        "Hmm... úgy érzem, ismerlek már."
+      ];
+      return random[Math.floor(Math.random() * random.length)];
+    }
+
+    function addMessage(sender, text) {
+      const msg = document.createElement("div");
+      msg.classList.add("msg", sender);
+      msg.innerHTML = text;
+      box.appendChild(msg);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Gépelés effekt
+    function typeMessage(sender, text) {
+      const msg = document.createElement("div");
+      msg.classList.add("msg", sender);
+      box.appendChild(msg);
+      let i = 0;
+      const interval = setInterval(() => {
+        msg.innerHTML = text.substring(0, i++);
+        box.scrollTop = box.scrollHeight;
+        if (i > text.length) clearInterval(interval);
+      }, 30);
+    }
+  </script>
+
+</body>
+</html>
